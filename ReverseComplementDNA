@@ -1,0 +1,46 @@
+import java.util.Scanner;
+
+public class ReverseComplementDNA {
+
+    // Method to generate reverse complement of DNA
+    public static String reverseComplement(String sequence) {
+        StringBuilder result = new StringBuilder();
+        sequence = sequence.toUpperCase();
+
+        for (int i = sequence.length() - 1; i >= 0; i--) {
+            char nucleotide = sequence.charAt(i);
+
+            if (nucleotide == 'A') {
+                result.append('T');
+            } 
+            else if (nucleotide == 'T') {
+                result.append('A');
+            } 
+            else if (nucleotide == 'C') {
+                result.append('G');
+            } 
+            else if (nucleotide == 'G') {
+                result.append('C');
+            } 
+            else {
+                result.append('N'); // unknown base
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter DNA Sequence:");
+        String dna = scanner.nextLine();
+
+        String reverseComp = reverseComplement(dna);
+
+        System.out.println("Reverse Complement: " + reverseComp);
+
+        scanner.close();
+    }
+}
